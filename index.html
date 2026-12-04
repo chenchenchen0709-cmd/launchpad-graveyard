@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchpad Graveyard — What really happens to Solana tokens after launch</title>
+<meta name="description" content="Survival curves by Solana launchpad: how many tokens still have real trading activity 1, 7 and 30 days after launch. Live data from CoinGecko / GeckoTerminal.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div>
+      <h1>🪦 Launchpad Graveyard</h1>
+      <p class="tagline">What really happens to Solana tokens after launch — survival curves by launchpad, measured with live onchain data.</p>
+    </div>
+    <div class="top-meta">
+      <div class="sol-price">SOL <strong id="solPrice">—</strong></div>
+      <div class="gen" id="generatedAt">Loading snapshot…</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis">
+    <div class="kpi"><div class="kpi-num" id="kpiPools">—</div><div class="kpi-label">pools in retrospective sample</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpiD7">—</div><div class="kpi-label">alive at day 7 (all launchpads)</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpiD30">—</div><div class="kpi-label">alive at day 30 (all launchpads)</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpiDecay">—</div><div class="kpi-label">median price vs launch (OHLCV sample)</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpiGrad">—</div><div class="kpi-label">dead pools that migrated to another DEX</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Survival curves — % of pools still trading, by launchpad</h2>
+    <p class="hint">Alive = at least one trade in the last 24h. Retrospective sample from GeckoTerminal DEX listings (pages 1–10 per launchpad, keyless cap). Listings are activity-ordered, so these are <strong>upper bounds</strong> — the true survival rate is lower. <span id="curveNote"></span></p>
+    <div class="chart-wrap"><canvas id="survivalChart" height="320"></canvas></div>
+    <div class="legend" id="survivalLegend"></div>
+    <div class="table-wrap">
+      <table id="cohortTable">
+        <thead><tr><th>Launchpad</th><th>Day 1 — n / alive</th><th>Day 7 — n / alive</th><th>Day 30 — n / alive</th><th>Median FDV (d7)</th><th>Median 24h vol (d7)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The graveyard — biggest wipeouts since launch</h2>
+    <p class="hint">Price change from first day-candle open (launch proxy) to latest close, OHLCV subsample. Negative = the token lost that much of its launch price.</p>
+    <div class="table-wrap">
+      <table id="decayTable">
+        <thead><tr><th>Pool</th><th>Launchpad</th><th>Launched</th><th>Launch price</th><th>Price now</th><th>Change</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint" id="decayNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>🔴 Fresh launches — live feed</h2>
+    <p class="hint">Newest Solana pools, live from GeckoTerminal, auto-refreshes every 60s. Click a row to inspect it. <span id="feedStatus"></span></p>
+    <div class="table-wrap">
+      <table id="freshTable">
+        <thead><tr><th>Pool</th><th>DEX</th><th>Age</th><th>FDV</th><th>Reserve</th><th></th></tr></thead>
+        <tbody><tr><td colspan="6">Loading live feed…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Pool inspector</h2>
+    <p class="hint" id="inspectorMeta">Select a pool from the fresh feed above, or paste a Solana pool address:</p>
+    <div class="inspector-controls">
+      <input id="poolAddr" type="text" placeholder="Solana pool address" spellcheck="false">
+      <button id="loadPool">Inspect</button>
+      <button id="tfDay" class="tf active">Daily</button>
+      <button id="tfHour" class="tf">Hourly</button>
+    </div>
+    <div class="chart-wrap"><canvas id="ohlcvChart" height="300"></canvas></div>
+    <div class="pool-stats" id="poolStats"></div>
+  </section>
+
+  <section class="card">
+    <h2>SOL Treasury Stress Test</h2>
+    <p class="hint">Public companies holding SOL on their balance sheets (CoinGecko public treasury data). Move the slider to assume an average cost basis and see the aggregate unrealized P&amp;L — how much pain (or profit) is sitting in corporate treasuries at the current SOL price?</p>
+    <div class="stress-controls">
+      <label>Assumed avg cost basis: $<span id="basisVal">100</span> / SOL</label>
+      <input id="basisSlider" type="range" min="10" max="300" value="100" step="5">
+      <div class="stress-result" id="stressResult">—</div>
+    </div>
+    <div class="table-wrap">
+      <table id="treasuryTable">
+        <thead><tr><th>Company</th><th>SOL held</th><th>Value now</th><th>% of supply</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card method">
+    <h2>Methodology — how "alive" is defined</h2>
+    <div id="methodBody"></div>
+    <p class="hint">Snapshot generated by <code>data/fetch-cohort.mjs</code> (Node 22, stdlib only, keyless endpoints). The retrospective cohort step swaps to the CoinGecko onchain <code>megafilter</code> once the Analyst API key is available — same snapshot format. See README for setup.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Data by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko API</a> and <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener">GeckoTerminal</a> (CoinGecko onchain data). Solana network only. Launchpad Graveyard — built for the Superteam × CoinGecko Long Tail hackathon, Analytics track.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

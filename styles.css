@@ -1,0 +1,55 @@
+:root {
+  --bg: #0b0e14; --card: #12161f; --card2: #171c28; --line: #232a3a;
+  --text: #e6e9f0; --muted: #9aa3b5; --green: #3ecf6e; --red: #ff5d5d;
+  --amber: #ffb020; --accent: #7c5cff; --blue: #4da3ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--blue); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.topbar { border-bottom: 1px solid var(--line); padding: 28px 0 20px; background: linear-gradient(180deg, #141824, #0b0e14); }
+.topbar .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 34px; letter-spacing: -0.5px; }
+.tagline { color: var(--muted); margin: 6px 0 0; max-width: 640px; }
+.top-meta { text-align: right; color: var(--muted); font-size: 13px; }
+.sol-price { font-size: 18px; color: var(--text); }
+.sol-price strong { color: var(--green); }
+main { padding: 24px 0; }
+h2 { font-size: 20px; margin: 0 0 6px; }
+.hint { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 20px; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.kpi-num { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+.kpi-num.good { color: var(--green); } .kpi-num.bad { color: var(--red); }
+.kpi-label { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.chart-wrap { position: relative; }
+canvas { width: 100%; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+.legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+tbody tr { cursor: default; }
+tbody tr:hover { background: var(--card2); }
+#freshTable tbody tr, #decayTable tbody tr { cursor: pointer; }
+td.num, th.num { text-align: right; }
+.pos { color: var(--green); } .neg { color: var(--red); }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 20px; font-size: 12px; background: var(--card2); border: 1px solid var(--line); }
+.pill.alive { color: var(--green); border-color: #1f5c33; }
+.pill.dead { color: var(--red); border-color: #6e2a2a; }
+.inspector-controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.inspector-controls input { flex: 1; min-width: 260px; background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 9px 12px; font: inherit; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; cursor: pointer; }
+button.tf { background: var(--card2); color: var(--muted); border: 1px solid var(--line); }
+button.tf.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pool-stats { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; color: var(--muted); font-size: 13.5px; }
+.pool-stats b { color: var(--text); }
+.stress-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.stress-controls input[type=range] { width: 100%; accent-color: var(--accent); }
+.stress-result { font-size: 17px; }
+.method p { margin: 6px 0; color: var(--muted); }
+.method code { background: var(--card2); padding: 1px 5px; border-radius: 4px; color: var(--text); }
+footer { color: var(--muted); font-size: 13px; padding-bottom: 32px; }
+@media (max-width: 820px) { .kpis { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 26px; } }
