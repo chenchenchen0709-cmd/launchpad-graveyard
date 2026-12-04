@@ -1,0 +1,946 @@
+{
+  "generated_at": "2026-12-04T17:13:47.416Z",
+  "sources": {
+    "pools": "GeckoTerminal API (api.geckoterminal.com) — CoinGecko onchain data",
+    "treasuries": "CoinGecko API (api.coingecko.com) — public treasury, keyless",
+    "prices": "CoinGecko API — /simple/price, keyless"
+  },
+  "methodology": {
+    "alive_definition": "A pool is ALIVE if it had any trade in the last 24h (h24 volume > 0 or h24 txns > 0). Reserve is NOT used: reserve_in_usd is null/0 for many brand-new pools.",
+    "retrospective_sample": "GeckoTerminal DEX pool listings, pages 1-10 per launchpad (keyless pagination caps at page 10). Listings are activity-ordered, so never-traded pools are under-represented: retrospective survival % is an UPPER BOUND.",
+    "ledger": "Fresh-pool ledger (data/ledger.json) appends each run's new_pools census and re-checks aged pools — unbiased day-1/day-7 survival, accrues from first run.",
+    "fdv_decay": "OHLCV day/hour candles subsample (API returns newest-first; chronological order is restored before use). Launch price = oldest candle open; change = newest close vs oldest open.",
+    "graduation": "A dead pool whose token has a live pool on another DEX counts as migrated, not dead (pump.fun graduation is the famous case).",
+    "analyst_key_note": "Retrospective 7d/30d cohorts will switch to CoinGecko onchain megafilter once the Analyst API key is claimed (by Dec 12) — same snapshot format."
+  },
+  "sol_price_usd": 64.57,
+  "cohorts": {
+    "d1": {
+      "label": "Day 1",
+      "age_hours": [
+        0,
+        36
+      ],
+      "by_dex": {
+        "pump-fun": {
+          "label": "pump.fun",
+          "n": 190,
+          "alive": 190,
+          "survival_pct": 100,
+          "median_fdv_usd": 3153.1320655,
+          "median_volume_h24": 76356.1571100716,
+          "median_reserve_usd": 1874.6344
+        },
+        "raydium-launchlab": {
+          "label": "Raydium LaunchLab",
+          "n": 173,
+          "alive": 173,
+          "survival_pct": 100,
+          "median_fdv_usd": 1807.098471,
+          "median_volume_h24": 2377.2966434773,
+          "median_reserve_usd": 1755.3712500000001
+        },
+        "meteora-dbc": {
+          "label": "Meteora DBC",
+          "n": 199,
+          "alive": 199,
+          "survival_pct": 100,
+          "median_fdv_usd": 38744.44127,
+          "median_volume_h24": 4228.597063002,
+          "median_reserve_usd": 17221.1237
+        },
+        "pumpswap": {
+          "label": "PumpSwap",
+          "n": 191,
+          "alive": 191,
+          "survival_pct": 100,
+          "median_fdv_usd": 78274.94591,
+          "median_volume_h24": 1450376.42778307,
+          "median_reserve_usd": 1263.4361
+        },
+        "fluxbeam": {
+          "label": "FluxBeam",
+          "n": 93,
+          "alive": 90,
+          "survival_pct": 96.8,
+          "median_fdv_usd": 836759.111532556,
+          "median_volume_h24": 5952.7455885872,
+          "median_reserve_usd": 796510.8135
+        }
+      },
+      "overall": {
+        "n": 846,
+        "alive": 843,
+        "survival_pct": 99.6
+      }
+    },
+    "d7": {
+      "label": "Day 7",
+      "age_hours": [
+        120,
+        216
+      ],
+      "by_dex": {
+        "pump-fun": {
+          "label": "pump.fun",
+          "n": 1,
+          "alive": 1,
+          "survival_pct": 100,
+          "median_fdv_usd": 2878.0136913956,
+          "median_volume_h24": 71712.6955381465,
+          "median_reserve_usd": 2158.6064
+        },
+        "raydium-launchlab": {
+          "label": "Raydium LaunchLab",
+          "n": 6,
+          "alive": 6,
+          "survival_pct": 100,
+          "median_fdv_usd": 14234.32533,
+          "median_volume_h24": 27.40792238445,
+          "median_reserve_usd": 14095.6324
+        },
+        "meteora-dbc": {
+          "label": "Meteora DBC",
+          "n": 0,
+          "alive": 0,
+          "survival_pct": null,
+          "median_fdv_usd": null,
+          "median_volume_h24": null,
+          "median_reserve_usd": null
+        },
+        "pumpswap": {
+          "label": "PumpSwap",
+          "n": 4,
+          "alive": 4,
+          "survival_pct": 100,
+          "median_fdv_usd": 294376.2591582215,
+          "median_volume_h24": 116754.14137963355,
+          "median_reserve_usd": 55527.83564999999
+        },
+        "fluxbeam": {
+          "label": "FluxBeam",
+          "n": 5,
+          "alive": 0,
+          "survival_pct": 0,
+          "median_fdv_usd": 886222.713618601,
+          "median_volume_h24": 0,
+          "median_reserve_usd": 879452.6505
+        }
+      },
+      "overall": {
+        "n": 16,
+        "alive": 11,
+        "survival_pct": 68.8
+      }
+    },
+    "d30": {
+      "label": "Day 30",
+      "age_hours": [
+        600,
+        840
+      ],
+      "by_dex": {
+        "pump-fun": {
+          "label": "pump.fun",
+          "n": 0,
+          "alive": 0,
+          "survival_pct": null,
+          "median_fdv_usd": null,
+          "median_volume_h24": null,
+          "median_reserve_usd": null
+        },
+        "raydium-launchlab": {
+          "label": "Raydium LaunchLab",
+          "n": 1,
+          "alive": 1,
+          "survival_pct": 100,
+          "median_fdv_usd": 17298.75586,
+          "median_volume_h24": 215.4598855764,
+          "median_reserve_usd": 16034.6571
+        },
+        "meteora-dbc": {
+          "label": "Meteora DBC",
+          "n": 0,
+          "alive": 0,
+          "survival_pct": null,
+          "median_fdv_usd": null,
+          "median_volume_h24": null,
+          "median_reserve_usd": null
+        },
+        "pumpswap": {
+          "label": "PumpSwap",
+          "n": 0,
+          "alive": 0,
+          "survival_pct": null,
+          "median_fdv_usd": null,
+          "median_volume_h24": null,
+          "median_reserve_usd": null
+        },
+        "fluxbeam": {
+          "label": "FluxBeam",
+          "n": 2,
+          "alive": 1,
+          "survival_pct": 50,
+          "median_fdv_usd": 38276683.71987471,
+          "median_volume_h24": 0.87523219375,
+          "median_reserve_usd": 4.6229
+        }
+      },
+      "overall": {
+        "n": 3,
+        "alive": 2,
+        "survival_pct": 66.7
+      }
+    }
+  },
+  "decay": {
+    "sample_n": 23,
+    "median_change_pct": 58.3,
+    "rows": [
+      {
+        "pool": "FZ669zZq1HYf6Rn1GhMHca1AMWNksMbdvqCpE8b7qFYK",
+        "dex": "pump-fun",
+        "name": "CI / SOL",
+        "created_at": "2026-12-04T02:13:37Z",
+        "launch_price": 0.000004155892095130158,
+        "price_now": 0.000027876635925814542,
+        "change_pct": 570.8,
+        "candles": 3
+      },
+      {
+        "pool": "62xgfG3AWwkZLtp85ts2hc6nwWE1TG3MoQxkCLsvoHRY",
+        "dex": "pump-fun",
+        "name": "WIFSANTA / SOL",
+        "created_at": "2026-12-03T20:25:02Z",
+        "launch_price": 0.000004319657788630364,
+        "price_now": 0.000006601609243403323,
+        "change_pct": 52.8,
+        "candles": 22
+      },
+      {
+        "pool": "H7hujhe5U5WTp7JGTtQJdhD9TuhW46h8cAMuU8aiFPmw",
+        "dex": "pump-fun",
+        "name": "IGNORE / NVDAx",
+        "created_at": "2026-12-03T19:08:00Z",
+        "launch_price": 0.000003579554751743802,
+        "price_now": 0.000005667806055701051,
+        "change_pct": 58.3,
+        "candles": 23
+      },
+      {
+        "pool": "97GBZnN9ADFPx8twvrgeJWZA4xsfYi2nEUSpQekEhMn3",
+        "dex": "raydium-launchlab",
+        "name": "SQL / hSOL",
+        "created_at": "2026-12-04T00:45:44Z",
+        "launch_price": 0.0000019387314800515564,
+        "price_now": 0.000001737858224469617,
+        "change_pct": -10.4,
+        "candles": 7
+      },
+      {
+        "pool": "Ca9uGhxrPH41HhzhKYcG9PP2fNwKzxgFshh1JhmpWq4M",
+        "dex": "raydium-launchlab",
+        "name": "OPCAT / SOL",
+        "created_at": "2026-12-04T00:47:13Z",
+        "launch_price": 0.000002087362692973696,
+        "price_now": 0.0000019525462484677536,
+        "change_pct": -6.5,
+        "candles": 9
+      },
+      {
+        "pool": "8PSwc26WEo9uwpqv8po3eNcym5nViFra5qcj5z12UXWv",
+        "dex": "raydium-launchlab",
+        "name": "QSL / SOL",
+        "created_at": "2026-12-03T17:28:18Z",
+        "launch_price": 0.0000020485924902936094,
+        "price_now": 0.0000019212454832025864,
+        "change_pct": -6.2,
+        "candles": 6
+      },
+      {
+        "pool": "6bQuFBJvjJu1UF9HDshiGwPJYRNdxkbBWvxqYmVo44eK",
+        "dex": "meteora-dbc",
+        "name": "SON / SOL",
+        "created_at": "2026-12-04T14:23:57Z",
+        "launch_price": 0.000009628916894233657,
+        "price_now": 0.00001914502914420626,
+        "change_pct": 98.8,
+        "candles": 2
+      },
+      {
+        "pool": "7UmYAwx27jrKee1tUoY9wWXWP4s4nS496ciV4Eiksdd5",
+        "dex": "meteora-dbc",
+        "name": "ONE / SOL",
+        "created_at": "2026-12-03T17:09:25Z",
+        "launch_price": 1943.466017312284,
+        "price_now": 27119.55576741169,
+        "change_pct": 1295.4,
+        "candles": 4
+      },
+      {
+        "pool": "HcnmUwDt3bFLAQSyBbkaw7rN72KGH1pd6UnjxYjGiqjN",
+        "dex": "pumpswap",
+        "name": "QEPE / SOL",
+        "created_at": "2026-12-03T20:12:33Z",
+        "launch_price": 0.00008626581340820115,
+        "price_now": 0.0012539882507901694,
+        "change_pct": 1353.6,
+        "candles": 22
+      },
+      {
+        "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp",
+        "dex": "pumpswap",
+        "name": "QI / SOL",
+        "created_at": "2026-12-04T02:33:37Z",
+        "launch_price": 0.00011060652788665376,
+        "price_now": 0.002566957248851039,
+        "change_pct": 2220.8,
+        "candles": 16
+      },
+      {
+        "pool": "EsghL3sRhB8GjgjPV2Jv5hfmYjY5VskBR6s9Kf1pkLmR",
+        "dex": "pumpswap",
+        "name": "Jordglob / SOL",
+        "created_at": "2026-12-04T01:05:27Z",
+        "launch_price": 0.000028735985370988308,
+        "price_now": 0.00003344347135623501,
+        "change_pct": 16.4,
+        "candles": 17
+      },
+      {
+        "pool": "6LHQ3RQ3M9eWdocbX4ZWAXtnvd1j2ngvpzpuS6zdwnXd",
+        "dex": "fluxbeam",
+        "name": "QUANTUM / SOL",
+        "created_at": "2026-12-03T17:23:14Z",
+        "launch_price": 0.00008528290457852931,
+        "price_now": 0.0009365795533491293,
+        "change_pct": 998.2,
+        "candles": 3
+      },
+      {
+        "pool": "E4ExrnxaYWhFodwPcqVHxCSYQY5DcHdJAnEvERsTAFe3",
+        "dex": "fluxbeam",
+        "name": "SC / SOL",
+        "created_at": "2026-12-03T22:51:00Z",
+        "launch_price": 0.00008755689896739418,
+        "price_now": 0.0008679671459079205,
+        "change_pct": 891.3,
+        "candles": 2
+      },
+      {
+        "pool": "H3VEq1Jxjb9CQBbKm4MRQ6sMyTSuUY7Xa1LQ4t1FvmZY",
+        "dex": "pump-fun",
+        "name": "Ibex / SOL",
+        "created_at": "2026-11-25T21:33:43Z",
+        "launch_price": 0.000003781911237593997,
+        "price_now": 0.0000028780138120659474,
+        "change_pct": -23.9,
+        "candles": 3
+      },
+      {
+        "pool": "EjGuB5hiqdXjXHMi4vQ6xBK8MCNYoFY5RpK6wjgT44TT",
+        "dex": "raydium-launchlab",
+        "name": "CHEESE / SOL",
+        "created_at": "2026-11-28T00:26:44Z",
+        "launch_price": 0.00002033641484379824,
+        "price_now": 0.000017583425996214663,
+        "change_pct": -13.5,
+        "candles": 7
+      },
+      {
+        "pool": "76drojKMo4Dt4jxgp5TAiH6h9dSU4xJGKSfGyjQ9WZLU",
+        "dex": "raydium-launchlab",
+        "name": "SPLIT / SOL",
+        "created_at": "2026-11-26T12:12:34Z",
+        "launch_price": 0.000015674814394002525,
+        "price_now": 0.000014109706366043719,
+        "change_pct": -10,
+        "candles": 9
+      },
+      {
+        "pool": "3F5S887grdHRw1ALrcuTeHxCXb5bEVFV3mP6Nbkazdp1",
+        "dex": "raydium-launchlab",
+        "name": "YDAETS / SOL",
+        "created_at": "2026-11-29T12:24:05Z",
+        "launch_price": 0.000020564079312584978,
+        "price_now": 0.00001889978560441166,
+        "change_pct": -8.1,
+        "candles": 6
+      },
+      {
+        "pool": "EHMkaA7bSQqMo4JgLD4DfpaPpZejmSTmidhWo4V87FWw",
+        "dex": "pumpswap",
+        "name": "UGOS / SOL",
+        "created_at": "2026-11-29T13:41:33Z",
+        "launch_price": 0.00002975632150315594,
+        "price_now": 0.770664964671135,
+        "change_pct": 2589820.1,
+        "candles": 6
+      },
+      {
+        "pool": "DkNJBoh2KngPNumX5BdEakmpX2fYPNu57xZFn6C2dRE1",
+        "dex": "pumpswap",
+        "name": "MoonBoy / SPCX",
+        "created_at": "2026-11-27T20:39:24Z",
+        "launch_price": 0.0002684936097356571,
+        "price_now": 0.0004856796758235465,
+        "change_pct": 80.9,
+        "candles": 8
+      },
+      {
+        "pool": "6h2yPTQ4CaXcUjMYr6B6MkDmLqTzuLkZuh25aT4thrbZ",
+        "dex": "pumpswap",
+        "name": "DEXDATA / SOL",
+        "created_at": "2026-11-26T21:25:07Z",
+        "launch_price": 0.00003055863173022588,
+        "price_now": 0.00012047366373886863,
+        "change_pct": 294.2,
+        "candles": 9
+      },
+      {
+        "pool": "Da38qnHRDbiKQKJPSEApAR4q54PFubqisE4ChhwedBc9",
+        "dex": "raydium-launchlab",
+        "name": "BabyStonks / STNK",
+        "created_at": "2026-11-04T22:32:22Z",
+        "launch_price": 0.000022032409336330235,
+        "price_now": 0.000017298755861238613,
+        "change_pct": -21.5,
+        "candles": 30
+      },
+      {
+        "pool": "eHuw3h9y92cKcYHbBdLEx95AskoT7bonGiJ163SB1Nn",
+        "dex": "fluxbeam",
+        "name": "APLDx / USDC",
+        "created_at": "2026-11-01T08:00:30Z",
+        "launch_price": 19.845019434603213,
+        "price_now": 59.35667258655998,
+        "change_pct": 199.1,
+        "candles": 12
+      },
+      {
+        "pool": "EcFsAf3W1KkG5JFY1VznLyZNGYRXUzQcmCyntWWBmnMn",
+        "dex": "fluxbeam",
+        "name": "N/A / USDC",
+        "created_at": "2026-11-07T10:33:29Z",
+        "launch_price": 1.0505493739718041,
+        "price_now": 1.2395736966147044,
+        "change_pct": 18,
+        "candles": 5
+      }
+    ]
+  },
+  "graduation": {
+    "checked": 8,
+    "graduated": 0,
+    "note": "dead pools (age >= 20h) whose token has a live pool on another DEX — e.g. pump.fun graduation to Raydium"
+  },
+  "ledger_cohorts": {
+    "d1": {
+      "n": 0,
+      "alive": 0,
+      "survival_pct": null
+    },
+    "d7": {
+      "n": 0,
+      "alive": 0,
+      "survival_pct": null
+    },
+    "pools_tracked": 142
+  },
+  "fresh_sample": [
+    {
+      "address": "9RkKLdnDQwGixC6NTNNPXhzRaLG4NPnBobaUdjZMTVrr",
+      "dex": "meteora-dbc",
+      "name": "Falcon / SOL",
+      "created_at": "2026-12-04T17:20:53Z",
+      "fdv_usd": 0.1561095673,
+      "reserve_usd": 0
+    },
+    {
+      "address": "2R8ejh3TVrySo39V4gd2MP3kiXBMmz8vQTqgYpAjaMj6",
+      "dex": "pump-fun",
+      "name": "BLOCK0 / SOL",
+      "created_at": "2026-12-04T17:20:49Z",
+      "fdv_usd": 1942.101622,
+      "reserve_usd": 1641.8204
+    },
+    {
+      "address": "6f5oxiz3mStyYAFjtAYSfNLEmbtcY5E1cQieTWqXWXYo",
+      "dex": "pump-fun",
+      "name": "ELIZABETH / SOL",
+      "created_at": "2026-12-04T17:20:45Z",
+      "fdv_usd": 1675.8503754,
+      "reserve_usd": 1021.1246
+    },
+    {
+      "address": "DnkWmww6Zthnxc5iPsrXD6n3KumhcsMsMS1Si2MjzZbo",
+      "dex": "raydium-launchlab",
+      "name": "pork / SOL",
+      "created_at": "2026-12-04T17:20:45Z",
+      "fdv_usd": 681.4288363,
+      "reserve_usd": 861.0848
+    },
+    {
+      "address": "SfDz95qZrvxuSYw5afx12AWPtNzyWwYqG4EtpPimn91",
+      "dex": "pump-fun",
+      "name": "Damien / SOL",
+      "created_at": "2026-12-04T17:20:44Z",
+      "fdv_usd": 1917.014544,
+      "reserve_usd": 1499.5943
+    },
+    {
+      "address": "H3Yt3fYi1fEoVuvozzX8fHk42bgYLsWsRoGW8Esp2Nnx",
+      "dex": "pumpswap",
+      "name": "Jesus / SOL",
+      "created_at": "2026-12-04T17:20:43Z",
+      "fdv_usd": 6532.791728,
+      "reserve_usd": 12316.5398
+    },
+    {
+      "address": "5tjk7LGvHXq1eqWjvt28sb2H1QbJLZW3dMDMixVEH7GG",
+      "dex": "pumpswap",
+      "name": "FALCON / SOL",
+      "created_at": "2026-12-04T17:20:42Z",
+      "fdv_usd": 38099.29153,
+      "reserve_usd": 14283.8253
+    },
+    {
+      "address": "4s3dyx84iMoekJXDhxmA1SgiBsXCYCNdBn5jccTqPBX6",
+      "dex": "pump-fun",
+      "name": "huss ni / SOL",
+      "created_at": "2026-12-04T17:20:41Z",
+      "fdv_usd": 3924.88426,
+      "reserve_usd": 1550.3593
+    },
+    {
+      "address": "9TiEabaNwn8GVugXBXwToNG1ZqPFBMgEA7dWnXzYhz2Q",
+      "dex": "pump-fun",
+      "name": "lptp / SOL",
+      "created_at": "2026-12-04T17:20:41Z",
+      "fdv_usd": 1271.8959776,
+      "reserve_usd": 678.0648
+    },
+    {
+      "address": "8FaRmQozm3AB9HShZwKp98b8TUPpkAVqAMfFZQbCCE5R",
+      "dex": "pump-fun",
+      "name": "MGOAT / SOL",
+      "created_at": "2026-12-04T17:20:38Z",
+      "fdv_usd": 5139.143674,
+      "reserve_usd": 1304.3806
+    },
+    {
+      "address": "2AsPpN31EuWm4oxUr4k7WCzf1XUw2Sq3dELMc2sVma7U",
+      "dex": "pump-fun",
+      "name": "Falcon / SOL",
+      "created_at": "2026-12-04T17:20:38Z",
+      "fdv_usd": 1805.995425,
+      "reserve_usd": 1435.4336
+    },
+    {
+      "address": "2WJ4iV8EFfx3UFeTojZwQtR1z4BgasWv2pbqsKHpu749",
+      "dex": "meteora-damm-v2",
+      "name": "cooked / SOL",
+      "created_at": "2026-12-04T17:20:37Z",
+      "fdv_usd": 15268.63709,
+      "reserve_usd": 28092.6183
+    },
+    {
+      "address": "12MqszGbqVCFFEZQEcKrkhPedYm71RmAvDsihKvkBJZh",
+      "dex": "pump-fun",
+      "name": "WLFI / SOL",
+      "created_at": "2026-12-04T17:20:37Z",
+      "fdv_usd": 1965.817815,
+      "reserve_usd": 1558.7286
+    },
+    {
+      "address": "CW4c9L812gT5pB6f4iUZymHtdUwdtb2VozWpx2DTHcVh",
+      "dex": "meteora-damm-v2",
+      "name": "FALCON / SOL",
+      "created_at": "2026-12-04T17:20:36Z",
+      "fdv_usd": 7838.86513,
+      "reserve_usd": 13863.1263
+    },
+    {
+      "address": "ANBVH3T3A3L6fPG3JSSWP539k6evTRJbJUb9vQV7y1jX",
+      "dex": "pump-fun",
+      "name": "WLFI / SOL",
+      "created_at": "2026-12-04T17:20:35Z",
+      "fdv_usd": 2000.814274,
+      "reserve_usd": 1583.408
+    },
+    {
+      "address": "BprSDE5EAU9sbAmdcmww87x9KXubqKUJqvvmAZNHnbtg",
+      "dex": "meteora-damm-v2",
+      "name": "FALCON / SOL",
+      "created_at": "2026-12-04T17:20:32Z",
+      "fdv_usd": 32889.80301,
+      "reserve_usd": 0.1874
+    },
+    {
+      "address": "5okyTzinh9eXgagawJbnBH59PSeHFhmm8KfEEPoAnmFW",
+      "dex": "meteora-dbc",
+      "name": "FALCON / SOL",
+      "created_at": "2026-12-04T17:20:32Z",
+      "fdv_usd": 0.02916498274,
+      "reserve_usd": 0
+    },
+    {
+      "address": "BSJnwPL1Rdzpx5y3vTtghSKxAiPdXPYuszSNhvkopQu7",
+      "dex": "raydium",
+      "name": "N/A / CATE",
+      "created_at": "2026-12-04T17:20:26Z",
+      "fdv_usd": 9.180844578,
+      "reserve_usd": 3.4765
+    },
+    {
+      "address": "6b9HTmViTxaBNz5R4fd33D6VX2XpACnU7vH6xx4mrkB4",
+      "dex": "pump-fun",
+      "name": "LaBRADOR / SOL",
+      "created_at": "2026-12-04T17:20:26Z",
+      "fdv_usd": 2088.037252,
+      "reserve_usd": 1574.0431
+    },
+    {
+      "address": "GqUJkFr9VtMov4cKAr4KGnNM5FmGiFugPTfeqaPw3PzJ",
+      "dex": "stonkfun",
+      "name": "ZK / ZEC",
+      "created_at": "2026-12-04T17:20:25Z",
+      "fdv_usd": 2504.141153,
+      "reserve_usd": 2043.9618
+    },
+    {
+      "address": "7spsjJeGB5o1eP4o1eAZeuLc6ShZdskUbUiB6mR88qoQ",
+      "dex": "pump-fun",
+      "name": "EB$ / SOL",
+      "created_at": "2026-12-04T17:20:13Z",
+      "fdv_usd": 1809.580338,
+      "reserve_usd": 1433.2836
+    },
+    {
+      "address": "327SxgP6NZc1FqTpPw2K2CQA4E7u12A9A6VBUDsFoyig",
+      "dex": "pump-fun",
+      "name": "EB$ / SOL",
+      "created_at": "2026-12-04T17:20:12Z",
+      "fdv_usd": 1809.111258,
+      "reserve_usd": 1433.2836
+    },
+    {
+      "address": "4MjRCPLyEqTv7tRgfnUSpmNPvCF79N1yA76tQokt2HCb",
+      "dex": "pump-fun",
+      "name": "QJESUS / SOL",
+      "created_at": "2026-12-04T17:20:10Z",
+      "fdv_usd": 1906.036276,
+      "reserve_usd": 1508.1811
+    },
+    {
+      "address": "HbrSPRyoFXdBviHDdKmk4twR461WNEBwV2cGUcNs96i4",
+      "dex": "pump-fun",
+      "name": "ZCASH / SOL",
+      "created_at": "2026-12-04T17:20:07Z",
+      "fdv_usd": 1856.694272,
+      "reserve_usd": 1469.1008
+    },
+    {
+      "address": "5q1E85KqbvE27kKE73LdB2VR3SufYU6D2QBuQs1u65hZ",
+      "dex": "pump-fun",
+      "name": "LaBRADOR / SOL",
+      "created_at": "2026-12-04T17:20:05Z",
+      "fdv_usd": 2076.285849,
+      "reserve_usd": 1632.6433
+    },
+    {
+      "address": "6SLsWZTezrR6XEpXNGyQEVQGno7nERW15mXp1Wrteyx9",
+      "dex": "pump-fun",
+      "name": "EB$ / SOL",
+      "created_at": "2026-12-04T17:20:05Z",
+      "fdv_usd": 1807.321901,
+      "reserve_usd": 1431.8854
+    },
+    {
+      "address": "7XaPjapgcbquxqnRdWemX9oBhukVA4poGKyCKtMJL38Q",
+      "dex": "raydium",
+      "name": "CIPHER / SOL",
+      "created_at": "2026-12-04T17:20:04Z",
+      "fdv_usd": 14.47846607,
+      "reserve_usd": 25.8766
+    },
+    {
+      "address": "9XeDPWwUTrnZVhYPjYkU6gDg6xgswUxx1a2m2W9wVedd",
+      "dex": "pump-fun",
+      "name": "H.U.A.N.G / SOL",
+      "created_at": "2026-12-04T17:20:03Z",
+      "fdv_usd": 1463.9949426,
+      "reserve_usd": 635.4772
+    },
+    {
+      "address": "DtQYTSREgLDgi3o2psJvVJEXiC4wXykrrZsbB3rtY1D7",
+      "dex": "pump-fun",
+      "name": "DERP / SOL",
+      "created_at": "2026-12-04T17:20:03Z",
+      "fdv_usd": 3415.830748,
+      "reserve_usd": 1348.8655
+    },
+    {
+      "address": "7cWVQD9N7CassPJn6Tak3x61YS6piHUwxymQgtch1J1s",
+      "dex": "meteora-damm-v2",
+      "name": "Falcon / SOL",
+      "created_at": "2026-12-04T17:20:02Z",
+      "fdv_usd": 14316.61156,
+      "reserve_usd": 27781.8949
+    },
+    {
+      "address": "7NgxzbAbFErCf1mD5ZWXwWcTvC8BiusLsxY6ypAoE1R7",
+      "dex": "pump-fun",
+      "name": "FALCON / SOL",
+      "created_at": "2026-12-04T17:20:00Z",
+      "fdv_usd": 13910.83523,
+      "reserve_usd": 4770.8124
+    },
+    {
+      "address": "8FZLD69tfKfRGqMSm2AvSidHtrgMrtup3GqKbFf6r6Qy",
+      "dex": "pump-fun",
+      "name": "$SLJK / SOL",
+      "created_at": "2026-12-04T17:20:00Z",
+      "fdv_usd": 6220.550542,
+      "reserve_usd": 2436.1734
+    },
+    {
+      "address": "pVkVN1VreYBDBhhUEpxHrbzR8ZFkvcJYk4Zj5vwKXno",
+      "dex": "pump-fun",
+      "name": "PEGGED / SOL",
+      "created_at": "2026-12-04T17:19:52Z",
+      "fdv_usd": 1818.302262,
+      "reserve_usd": 1438.02542834595
+    },
+    {
+      "address": "6TBr3Rco846J2oi9feGdaaxfeM9QngqjfvvGhrRvVLyQ",
+      "dex": "pump-fun",
+      "name": "PUMBO / SOL",
+      "created_at": "2026-12-04T17:19:50Z",
+      "fdv_usd": 1850.920283,
+      "reserve_usd": 1483.4319
+    },
+    {
+      "address": "F46gXjQoiE8TZp9s1amAJ5eAbkuJPG18SW2i5RHq5Ese",
+      "dex": "pump-fun",
+      "name": "SOLANADUCK / SOL",
+      "created_at": "2026-12-04T17:19:47Z",
+      "fdv_usd": 2055.804191,
+      "reserve_usd": 1626.5119
+    },
+    {
+      "address": "CN9CgzKykss3H7CDhnpwstJJrQq6TmHfAE4UEzSFN4vw",
+      "dex": "meteora-damm-v2",
+      "name": "Falcon / SOL",
+      "created_at": "2026-12-04T17:19:47Z",
+      "fdv_usd": 8168.121084,
+      "reserve_usd": 14229.6039
+    },
+    {
+      "address": "4i17ibkZD8R629D29Lcv69nBdyuwCLcqomfbYZxUVVdV",
+      "dex": "pump-fun",
+      "name": "Moon / SOL",
+      "created_at": "2026-12-04T17:19:46Z",
+      "fdv_usd": 18.950898368,
+      "reserve_usd": 16.8856
+    },
+    {
+      "address": "HM4e3f12r7LEpUd33DmgQuqCfwJ6a2mPpGmUB8PBpsGM",
+      "dex": "pump-fun",
+      "name": "RICK / SOL",
+      "created_at": "2026-12-04T17:19:43Z",
+      "fdv_usd": 5120.31603,
+      "reserve_usd": 2024.783
+    },
+    {
+      "address": "DXxzUSJcWtbT8FkCf4DayxQ1DZ3UL3sbb7nwz6ppukvC",
+      "dex": "stonkfun",
+      "name": "? / ZEC",
+      "created_at": "2026-12-04T17:19:42Z",
+      "fdv_usd": 2017.980424,
+      "reserve_usd": 1991.90601535736
+    },
+    {
+      "address": "HXccA1VEgFY5pTK5Yah4xeJFCiV4A6m9qqaJCPwUbVqe",
+      "dex": "pump-fun",
+      "name": "H.U.A.N.G / SOL",
+      "created_at": "2026-12-04T17:19:41Z",
+      "fdv_usd": 749.5968472,
+      "reserve_usd": 347.675234099611
+    }
+  ],
+  "treasuries": {
+    "total_holdings_sol": 18822495.38,
+    "total_value_usd": 1213651501.236255,
+    "companies": [
+      {
+        "name": "Forward Industries",
+        "symbol": "FWDI.US",
+        "holdings_sol": 8727694,
+        "value_usd": 562751043.9814305,
+        "percentage": 1.472
+      },
+      {
+        "name": "DeFi Development Corp.",
+        "symbol": "DFDV.US",
+        "holdings_sol": 2600948,
+        "value_usd": 167705948.7123877,
+        "percentage": 0.439
+      },
+      {
+        "name": "Upexi",
+        "symbol": "UPXI.US",
+        "holdings_sol": 2173204,
+        "value_usd": 140125538.29048324,
+        "percentage": 0.366
+      },
+      {
+        "name": "Solana Company",
+        "symbol": "HSDT.US",
+        "holdings_sol": 2064717,
+        "value_usd": 133130429.10031074,
+        "percentage": 0.348
+      },
+      {
+        "name": "Galaxy Digital Holdings Ltd",
+        "symbol": "GLXY.US",
+        "holdings_sol": 760835,
+        "value_usd": 49057711.068652466,
+        "percentage": 0.128
+      },
+      {
+        "name": "Yueda Digital Holding",
+        "symbol": "YDKG.US",
+        "holdings_sol": 749965,
+        "value_usd": 48356826.751663566,
+        "percentage": 0.126
+      },
+      {
+        "name": "SOL Strategies",
+        "symbol": "HODL.CN",
+        "holdings_sol": 533040,
+        "value_usd": 34369767.83144113,
+        "percentage": 0.09
+      },
+      {
+        "name": "Phoenix Group PLC",
+        "symbol": "PHX.AD",
+        "holdings_sol": 508074,
+        "value_usd": 32759990.659597065,
+        "percentage": 0.086
+      },
+      {
+        "name": "BitGo Holdings",
+        "symbol": "BTGO.US",
+        "holdings_sol": 318375,
+        "value_usd": 20528430.949525494,
+        "percentage": 0.054
+      },
+      {
+        "name": "DeFi Technologies",
+        "symbol": "DEFI.NE",
+        "holdings_sol": 61000,
+        "value_usd": 3933205.458723377,
+        "percentage": 0.01
+      },
+      {
+        "name": "KIDZ AI Inc (formerly Classover Holdings)",
+        "symbol": "KIDZ.US",
+        "holdings_sol": 57793,
+        "value_usd": 3726422.0176393464,
+        "percentage": 0.01
+      },
+      {
+        "name": "WIZE Inc (formerly Mobcast Holdings Inc.)",
+        "symbol": "3664.T",
+        "holdings_sol": 50811.67,
+        "value_usd": 3276274.3903418174,
+        "percentage": 0.009
+      },
+      {
+        "name": "SOLAI Limited (formerly BIT Mining)",
+        "symbol": "SLAI.US",
+        "holdings_sol": 44412,
+        "value_usd": 2863631.489062666,
+        "percentage": 0.007
+      },
+      {
+        "name": "Torrent Capital",
+        "symbol": "TORR.V",
+        "holdings_sol": 40039,
+        "value_usd": 2581665.792816808,
+        "percentage": 0.007
+      },
+      {
+        "name": "Neptune Digital Assets",
+        "symbol": "NDA.V",
+        "holdings_sol": 33312,
+        "value_usd": 2147917.053131035,
+        "percentage": 0.006
+      },
+      {
+        "name": "Exodus Movement",
+        "symbol": "EXOD.US",
+        "holdings_sol": 20673,
+        "value_usd": 1332969.7778391538,
+        "percentage": 0.003
+      },
+      {
+        "name": "DigitalX",
+        "symbol": "DCC.AX",
+        "holdings_sol": 20423,
+        "value_usd": 1316850.083336189,
+        "percentage": 0.003
+      },
+      {
+        "name": "Linekong Interactive Group Co., Ltd",
+        "symbol": "8267.HK",
+        "holdings_sol": 18205,
+        "value_usd": 1173836.1537058866,
+        "percentage": 0.003
+      },
+      {
+        "name": "The Brooker Group",
+        "symbol": "BTC.BK",
+        "holdings_sol": 14706,
+        "value_usd": 948224.9094423931,
+        "percentage": 0.002
+      },
+      {
+        "name": "DevvStream",
+        "symbol": "DEVS",
+        "holdings_sol": 12127.64,
+        "value_usd": 781975.4073677373,
+        "percentage": 0.002
+      },
+      {
+        "name": "Lion Group Holding",
+        "symbol": "LGHL.US",
+        "holdings_sol": 10820,
+        "value_usd": 697660.3780883105,
+        "percentage": 0.002
+      },
+      {
+        "name": "Pioneer AI Foundry Inc",
+        "symbol": "JPEG.NE",
+        "holdings_sol": 1321.0700000000002,
+        "value_usd": 85180.9792681261,
+        "percentage": 0
+      },
+      {
+        "name": "Remixpoint",
+        "symbol": "3825.T",
+        "holdings_sol": 0,
+        "value_usd": 0,
+        "percentage": 0
+      },
+      {
+        "name": "SkyAI Inc (formerly Sharps Technology)",
+        "symbol": "SKYA.US",
+        "holdings_sol": 0,
+        "value_usd": 0,
+        "percentage": 0
+      }
+    ]
+  }
+}
